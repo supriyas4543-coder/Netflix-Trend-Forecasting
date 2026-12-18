@@ -1,3 +1,17 @@
+## 🚀 Live Demo
+
+Explore the deployed Netflix Trend Forecasting dashboard:
+
+**[Open FlixScope AI](https://flixscope-ai.streamlit.app/)**
+
+The interactive dashboard includes:
+- Overview
+- Historical Trends
+- Model Comparison
+- Forecast Explorer
+- Movie vs TV Show Forecasts
+- Methodology & Limitations
+
 # Task 5: Netflix Trend Forecasting Explorer
 
 Auspify Technologies Machine Learning Internship - **Netflix Trend Forecasting Model** (`task_5_netflix_trend_forecasting/`).
