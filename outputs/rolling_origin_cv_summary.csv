@@ -1,0 +1,25 @@
+target,model,origins_evaluated,horizon,cv_mean_mae,cv_mean_rmse,cv_mean_smape,cv_mean_mase
+total_titles,Ridge Regression (Lag Features),5,2,113.5244,127.5691,20.2581,13.3119
+total_titles,Non-Seasonal ARIMA,5,2,126.1527,142.594,25.5011,15.5153
+total_titles,Holt Linear Trend,5,2,140.3841,153.0768,25.9398,16.4349
+total_titles,Holt Damped Trend,5,2,142.1888,154.8887,26.4412,16.6685
+total_titles,Naive Persistence,5,2,222.6,238.9211,45.0247,25.6086
+total_titles,Simple Exponential Smoothing,5,2,222.6073,238.928,45.0263,25.6094
+total_titles,Moving Average (3-Year),5,2,284.3333,297.8188,61.3816,32.345
+total_titles,Moving Average (5-Year),5,2,322.68,334.7921,74.499,36.9256
+movie_count,Ridge Regression (Lag Features),5,2,98.6119,106.5679,24.0864,14.2049
+movie_count,Non-Seasonal ARIMA,5,2,106.4557,116.2519,28.294,15.8485
+movie_count,Holt Linear Trend,5,2,110.8585,120.3232,27.2977,15.9295
+movie_count,Holt Damped Trend,5,2,112.1279,121.868,27.7223,16.1214
+movie_count,Naive Persistence,5,2,161.8,174.3777,43.8403,23.2152
+movie_count,Simple Exponential Smoothing,5,2,162.0259,174.5986,43.9613,23.2569
+movie_count,Moving Average (3-Year),5,2,203.9333,214.2794,58.9041,29.0611
+movie_count,Moving Average (5-Year),5,2,231.12,240.3793,71.0662,33.0925
+tv_show_count,Holt Linear Trend,5,2,37.566,40.7942,30.3349,18.1168
+tv_show_count,Holt Damped Trend,5,2,37.9822,41.2287,30.8627,18.3544
+tv_show_count,Non-Seasonal ARIMA,5,2,43.4527,46.92,32.8742,19.7042
+tv_show_count,Ridge Regression (Lag Features),5,2,44.6271,48.1137,29.8565,18.6389
+tv_show_count,Naive Persistence,5,2,61.2,65.5646,49.0852,27.1408
+tv_show_count,Simple Exponential Smoothing,5,2,61.2019,65.5668,49.0865,27.1414
+tv_show_count,Moving Average (3-Year),5,2,80.4,84.1609,68.3653,34.501
+tv_show_count,Moving Average (5-Year),5,2,91.56,94.9217,84.651,39.5888

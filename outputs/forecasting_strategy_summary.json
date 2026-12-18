@@ -1,0 +1,444 @@
+{
+  "dataset_sha256": "90b02beeb554921f81d3b9a774d0f7766f6a65240162565f6b4082165dc2a1d3",
+  "checksum_verified": true,
+  "modeling_performed": false,
+  "future_predictions_generated": false,
+  "target_investigation": {
+    "recommended_primary_target": {
+      "target_id": "Target A (Primary) + Target B (Co-Primary Disaggregation)",
+      "primary_series": "Annual Netflix catalog title counts by original release_year (total_titles)",
+      "secondary_disaggregation": [
+        "Annual Movie release counts by release_year (movie_count)",
+        "Annual TV Show release counts by release_year (tv_show_count)"
+      ],
+      "justification": [
+        "Longest temporal span (1925\u20132021, 97 calendar years; 64 continuous observed years 1958\u20132021) vs only 14 annual points for date_added (2008\u20132021).",
+        "Zero missing values in release_year across all 8,790 titles and exact additive reconciliation (movie_count + tv_show_count == total_titles).",
+        "Target B captures the critical 2018\u20132021 structural shift where Movie counts declined after 2018 (767 to 277) while TV Show counts peaked in 2020 (436) and surpassed Movies in 2021 (315 vs 277).",
+        "Target C (42 individual genres) suffers from heavy zero-inflation in long-tail genres and double-counting from multi-label listed_in tags.",
+        "Target D (date_added year) measures Netflix platform ingestion rather than content release history and is strictly separated as an optional acquisition analysis."
+      ]
+    },
+    "target_evaluations": {
+      "A_annual_total_by_release_year": {
+        "span_years": [
+          1925,
+          2021
+        ],
+        "total_calendar_years": 97,
+        "zero_count_years": 23,
+        "continuous_era_start": 1958,
+        "continuous_era_length": 64,
+        "peak_year": 2018,
+        "peak_count": 1146,
+        "feasibility": "High (primary series)"
+      },
+      "B_annual_movie_and_tv_release_counts": {
+        "movie_total": 6126,
+        "tv_show_total": 2664,
+        "continuous_era_corr_movie_vs_tv": 0.9181,
+        "movie_zero_years_1958_2021": 0,
+        "tv_zero_years_1958_2021": 21,
+        "recent_regime_shift_2018_2021": [
+          {
+            "year": 2018,
+            "total_titles": 1146,
+            "movie_count": 767,
+            "tv_show_count": 379
+          },
+          {
+            "year": 2019,
+            "total_titles": 1030,
+            "movie_count": 633,
+            "tv_show_count": 397
+          },
+          {
+            "year": 2020,
+            "total_titles": 953,
+            "movie_count": 517,
+            "tv_show_count": 436
+          },
+          {
+            "year": 2021,
+            "total_titles": 592,
+            "movie_count": 277,
+            "tv_show_count": 315
+          }
+        ],
+        "feasibility": "High (co-primary stratified series; reveals Movie vs TV Show divergence)"
+      },
+      "C_genre_wise_annual_release_counts": {
+        "unique_genres": 42,
+        "multi_label_double_counting": true,
+        "median_zero_fraction_1958_2021": 0.6094,
+        "median_zero_fraction_2000_2021": 0.1136,
+        "genres_with_gt_50pct_zeros_1958_2021": 28,
+        "top_5_genres_zero_fraction_2000_2021": {
+          "International Movies": 0.0,
+          "Dramas": 0.0,
+          "Comedies": 0.0,
+          "International TV Shows": 0.0455,
+          "Documentaries": 0.0909
+        },
+        "feasibility": "Low-to-Moderate (viable only for top 5\u20136 broad genres; sparse long tail)"
+      },
+      "D_annual_additions_by_date_added_year": {
+        "span_years": [
+          2008,
+          2021
+        ],
+        "total_calendar_years": 14,
+        "peak_added_year": 2019,
+        "peak_added_count": 2016,
+        "partial_final_year_warning": "2021 additions end on 2021-09-25 (~9 months of data).",
+        "feasibility": "Low as standalone annual series (n=14 points); separate optional acquisition analysis only"
+      }
+    }
+  },
+  "time_series_preparation": {
+    "window_comparison": [
+      {
+        "window": "Full span (1925\u20132021)",
+        "start_year": 1925,
+        "end_year": 2021,
+        "num_years": 97,
+        "zero_count_years": 23,
+        "titles_covered": 8790,
+        "catalog_coverage_pct": 100.0
+      },
+      {
+        "window": "Continuous era (1958\u20132021)",
+        "start_year": 1958,
+        "end_year": 2021,
+        "num_years": 64,
+        "zero_count_years": 0,
+        "titles_covered": 8767,
+        "catalog_coverage_pct": 99.74
+      },
+      {
+        "window": "Modern streaming buildup (1990\u20132021)",
+        "start_year": 1990,
+        "end_year": 2021,
+        "num_years": 32,
+        "zero_count_years": 0,
+        "titles_covered": 8539,
+        "catalog_coverage_pct": 97.14
+      },
+      {
+        "window": "21st-century era (2000\u20132021)",
+        "start_year": 2000,
+        "end_year": 2021,
+        "num_years": 22,
+        "zero_count_years": 0,
+        "titles_covered": 8265,
+        "catalog_coverage_pct": 94.03
+      }
+    ],
+    "trend_and_seasonality": {
+      "spearman_full_1925_2021": {
+        "rho": 0.9595,
+        "p_value": 4.395335613278201e-54
+      },
+      "spearman_continuous_1958_2021": {
+        "rho": 0.9836,
+        "p_value": 7.991111444335624e-48
+      },
+      "spearman_growth_2000_2018": {
+        "rho": 0.9965,
+        "p_value": 9.285165080058501e-20
+      },
+      "acf_total_1958_2021": {
+        "1": 0.9423,
+        "2": 0.8176,
+        "3": 0.6612,
+        "4": 0.5,
+        "5": 0.3611,
+        "6": 0.2588,
+        "7": 0.1993,
+        "8": 0.1604,
+        "9": 0.127,
+        "10": 0.1005
+      },
+      "acf_movie_1958_2021": {
+        "1": 0.9457,
+        "2": 0.819,
+        "3": 0.6585,
+        "4": 0.498,
+        "5": 0.3643,
+        "6": 0.2739,
+        "7": 0.2201,
+        "8": 0.1808,
+        "9": 0.1462,
+        "10": 0.1184
+      },
+      "acf_tv_show_1958_2021": {
+        "1": 0.9084,
+        "2": 0.7505,
+        "3": 0.5834,
+        "4": 0.4253,
+        "5": 0.3035,
+        "6": 0.1999,
+        "7": 0.1364,
+        "8": 0.104,
+        "9": 0.0787,
+        "10": 0.0541
+      },
+      "annual_seasonality_sufficient": false,
+      "seasonality_assessment": "Annual aggregation yields 1 observation per calendar year and no sub-annual release month/day exists in Dataset.csv. Therefore, intra-year seasonality (monthly/quarterly) cannot be estimated from release_year, and seasonal models (SARIMA, seasonal Holt-Winters) are not applicable to annual release counts."
+    },
+    "rolling_and_lag_diagnostics_1958_2021": {
+      "lag_pearson_correlations": {
+        "lag_1": 0.9646,
+        "lag_2": 0.9067,
+        "lag_3": 0.8264
+      },
+      "effective_rows_with_lags_1_to_3_and_roll5": 60,
+      "latest_observed_diagnostics_2017_2021": [
+        {
+          "year": 2017,
+          "total_titles": 1030,
+          "rolling_mean_3y": 828.67,
+          "rolling_mean_5y": 624.8,
+          "lag_1": 901.0,
+          "lag_2": 555.0,
+          "lag_3": 352.0
+        },
+        {
+          "year": 2018,
+          "total_titles": 1146,
+          "rolling_mean_3y": 1025.67,
+          "rolling_mean_5y": 796.8,
+          "lag_1": 1030.0,
+          "lag_2": 901.0,
+          "lag_3": 555.0
+        },
+        {
+          "year": 2019,
+          "total_titles": 1030,
+          "rolling_mean_3y": 1068.67,
+          "rolling_mean_5y": 932.4,
+          "lag_1": 1146.0,
+          "lag_2": 1030.0,
+          "lag_3": 901.0
+        },
+        {
+          "year": 2020,
+          "total_titles": 953,
+          "rolling_mean_3y": 1043.0,
+          "rolling_mean_5y": 1012.0,
+          "lag_1": 1030.0,
+          "lag_2": 1146.0,
+          "lag_3": 1030.0
+        },
+        {
+          "year": 2021,
+          "total_titles": 592,
+          "rolling_mean_3y": 858.33,
+          "rolling_mean_5y": 950.2,
+          "lag_1": 953.0,
+          "lag_2": 1030.0,
+          "lag_3": 1146.0
+        }
+      ]
+    },
+    "chronological_validation_and_horizons": {
+      "random_split_allowed": false,
+      "random_split_reason": "Random splitting leaks future trend levels and lag dependencies into training and invalidates forecast error evaluation.",
+      "primary_holdout_split": {
+        "modeling_window": "1958\u20132021 (64 continuous annual observations)",
+        "train_years": [
+          1958,
+          2017
+        ],
+        "train_count": 60,
+        "test_years": [
+          2018,
+          2021
+        ],
+        "test_count": 4,
+        "note": "Captures the 2018 peak and 2019\u20132021 decline/right-censoring regime."
+      },
+      "expanding_window_cv_origins": [
+        {
+          "train_end": 2014,
+          "val_years": [
+            2015,
+            2017
+          ],
+          "horizon": 3
+        },
+        {
+          "train_end": 2015,
+          "val_years": [
+            2016,
+            2018
+          ],
+          "horizon": 3
+        },
+        {
+          "train_end": 2016,
+          "val_years": [
+            2017,
+            2019
+          ],
+          "horizon": 3
+        },
+        {
+          "train_end": 2017,
+          "val_years": [
+            2018,
+            2020
+          ],
+          "horizon": 3
+        },
+        {
+          "train_end": 2018,
+          "val_years": [
+            2019,
+            2021
+          ],
+          "horizon": 3
+        },
+        {
+          "train_end": 2019,
+          "val_years": [
+            2020,
+            2021
+          ],
+          "horizon": 2
+        },
+        {
+          "train_end": 2020,
+          "val_years": [
+            2021,
+            2021
+          ],
+          "horizon": 1
+        }
+      ],
+      "censoring_sensitivity_split": {
+        "train_years": [
+          1958,
+          2016
+        ],
+        "test_years": [
+          2017,
+          2019
+        ],
+        "purpose": "Evaluate pre-COVID / uncensored catalog dynamics separately from 2020\u20132021 disruption and partial 2021 snapshot."
+      },
+      "forecast_horizons": {
+        "short_term_recommended": "1 to 3 years (2022\u20132024 relative to 2021 catalog cutoff)",
+        "medium_term_cautious": "4 to 5 years (wide uncertainty intervals due to structural break)",
+        "long_term_discouraged": ">5 years (unsupported on ~64 annual points with strong regime shifts)"
+      }
+    }
+  },
+  "candidate_approaches": [
+    {
+      "approach": "Naive Baseline (Last Value / Persistence)",
+      "suitability": "Essential Benchmark",
+      "applicable_targets": [
+        "Total",
+        "Movie",
+        "TV Show"
+      ],
+      "strengths": [
+        "Zero hyperparameters and zero overfitting risk on n=64 annual points.",
+        "Strong sanity check when post-2018 series reverses prior exponential growth."
+      ],
+      "limitations": [
+        "Cannot project trend direction or inflection points; flat multi-step forecasts."
+      ],
+      "recommendation": "Include as mandatory baseline benchmark in Milestone 2."
+    },
+    {
+      "approach": "Moving Average Forecasting (k=3, k=5 years)",
+      "suitability": "Baseline / Smoothing Benchmark",
+      "applicable_targets": [
+        "Total",
+        "Movie",
+        "TV Show"
+      ],
+      "strengths": [
+        "Dampens single-year spikes and partial-2021 noise.",
+        "Simple, transparent, and robust on short series."
+      ],
+      "limitations": [
+        "Lags behind rapid monotonic growth (2010\u20132018) and rapid downturns (2019\u20132021)."
+      ],
+      "recommendation": "Include 3-year and 5-year causal moving averages as benchmark baselines."
+    },
+    {
+      "approach": "Linear / Piecewise-Linear Trend Model",
+      "suitability": "Low-to-Moderate (Global Linear) / Moderate (Damped or Piecewise)",
+      "applicable_targets": [
+        "Total",
+        "Movie",
+        "TV Show"
+      ],
+      "strengths": [
+        "Interpretable long-run slope over focused modern windows."
+      ],
+      "limitations": [
+        "Global linear fit over 1958\u20132021 severely underfits the post-2010 surge and misses the 2018 peak.",
+        "Unbounded linear extrapolation is unrealistic after 2018\u20132021 contraction."
+      ],
+      "recommendation": "Evaluate only as a simple trend benchmark or damped/piecewise variant; avoid global linear extrapolation."
+    },
+    {
+      "approach": "Exponential Smoothing (SES & Holt's Linear / Damped Trend)",
+      "suitability": "High (Non-Seasonal Variants Only)",
+      "applicable_targets": [
+        "Total",
+        "Movie",
+        "TV Show"
+      ],
+      "strengths": [
+        "Adapts level and local trend smoothly by weighting recent years more heavily.",
+        "Damped Holt's trend avoids runaway extrapolation across 2018\u20132021 inflection."
+      ],
+      "limitations": [
+        "Seasonal Holt-Winters is inapplicable because annual release_year series has no sub-annual seasonality.",
+        "Single-year shocks (2021 right-censoring) strongly influence final smoothed slope."
+      ],
+      "recommendation": "Primary statistical candidate (SES, Holt's linear, and Holt's damped trend)."
+    },
+    {
+      "approach": "ARIMA (Non-Seasonal p,d,q)",
+      "suitability": "High (Non-Seasonal ARIMA; SARIMA Excluded)",
+      "applicable_targets": [
+        "Total",
+        "Movie",
+        "TV Show"
+      ],
+      "strengths": [
+        "Principled handling of non-stationarity via differencing (d=1 or d=2) and autoregressive persistence (strong lag-1 ACF).",
+        "Provides analytical prediction intervals for 1\u20133 year horizons."
+      ],
+      "limitations": [
+        "Requires care on n=64 annual points; high-order (p,q) risks overfitting.",
+        "Requires checking whether statsmodels/pmdarima will be added in Milestone 2 or implemented cleanly."
+      ],
+      "recommendation": "Primary statistical candidate alongside Exponential Smoothing (restrict to low-order non-seasonal ARIMA)."
+    },
+    {
+      "approach": "ML Regression with Lag-Based Features (Ridge / ElasticNet vs Tree Ensembles)",
+      "suitability": "Conditional / Secondary (Linear Regularized Only; Caution on Trees)",
+      "applicable_targets": [
+        "Total",
+        "Movie",
+        "TV Show"
+      ],
+      "strengths": [
+        "Can combine lags (t-1, t-2, t-3), rolling means, and YoY differences in a supervised tabular frame.",
+        "Regularized linear models (Ridge) can extrapolate trends smoothly when differenced."
+      ],
+      "limitations": [
+        "Small sample size: 1958\u20132021 yields <=59 rows after 5-year rolling/lag creation; 2000\u20132021 yields <=17 rows.",
+        "Tree-based models (Random Forest, Gradient Boosting) cannot extrapolate beyond observed training target ranges."
+      ],
+      "recommendation": "Test Ridge Regression on differenced/lag features only as a secondary comparison if sample size permits; avoid un-differenced tree extrapolation."
+    }
+  ]
+}

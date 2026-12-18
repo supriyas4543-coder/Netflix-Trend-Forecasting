@@ -1,0 +1,37 @@
+year,model,target,point_forecast,raw_point_forecast,intervals_supported,interval_method,lower_80,upper_80,lower_95,upper_95
+2022,Naive Persistence,total_titles,592.0,592.0,True,Random-walk analytical normal intervals,495.6723,688.3277,444.6796,739.3204
+2023,Naive Persistence,total_titles,592.0,592.0,True,Random-walk analytical normal intervals,455.772,728.228,383.6575,800.3425
+2024,Naive Persistence,total_titles,592.0,592.0,True,Random-walk analytical normal intervals,425.1555,758.8445,336.8335,847.1665
+2022,Moving Average (3-Year),total_titles,858.3333,858.3333,True,Empirical residual normal intervals,708.6444,1008.0222,629.4041,1087.2626
+2023,Moving Average (3-Year),total_titles,858.3333,858.3333,True,Empirical residual normal intervals,646.6413,1070.0254,534.5785,1182.0882
+2024,Moving Average (3-Year),total_titles,858.3333,858.3333,True,Empirical residual normal intervals,599.0645,1117.6021,461.8163,1254.8504
+2022,Moving Average (5-Year),total_titles,950.2,950.2,True,Empirical residual normal intervals,766.6242,1133.7758,669.4452,1230.9548
+2023,Moving Average (5-Year),total_titles,950.2,950.2,True,Empirical residual normal intervals,690.5846,1209.8154,553.1528,1347.2472
+2024,Moving Average (5-Year),total_titles,950.2,950.2,True,Empirical residual normal intervals,632.2373,1268.1627,463.9184,1436.4816
+2022,Simple Exponential Smoothing,total_titles,592.0361,592.0361,True,ETS state-space prediction intervals,496.4782,687.594,445.893,738.1792
+2023,Simple Exponential Smoothing,total_titles,592.0361,592.0361,True,ETS state-space prediction intervals,456.9036,727.1686,385.3688,798.7034
+2024,Simple Exponential Smoothing,total_titles,592.0361,592.0361,True,ETS state-space prediction intervals,426.5361,757.5361,338.9256,845.1466
+2022,Holt Linear Trend,total_titles,285.2012,285.2012,True,ETS state-space prediction intervals,209.9701,360.4323,170.1452,400.2572
+2023,Holt Linear Trend,total_titles,0.0,-48.7247,True,ETS state-space prediction intervals,0.0,105.6399,0.0,187.3556
+2024,Holt Linear Trend,total_titles,0.0,-382.6506,True,ETS state-space prediction intervals,0.0,0.0,0.0,6.3826
+2022,Holt Damped Trend,total_titles,330.2804,330.2804,True,ETS state-space prediction intervals,255.9503,404.6105,216.6023,443.9585
+2023,Holt Damped Trend,total_titles,84.0187,84.0187,True,ETS state-space prediction intervals,0.0,229.6077,0.0,306.6778
+2024,Holt Damped Trend,total_titles,0.0,-126.7952,True,ETS state-space prediction intervals,0.0,100.547,0.0,220.8946
+2022,Non-Seasonal ARIMA,total_titles,342.5361,342.5361,True,ARIMA analytical forecast intervals,278.4421,406.6301,244.5128,440.5594
+2023,Non-Seasonal ARIMA,total_titles,210.1402,210.1402,True,ARIMA analytical forecast intervals,64.3393,355.9411,0.0,433.1234
+2024,Non-Seasonal ARIMA,total_titles,210.1402,210.1402,True,ARIMA analytical forecast intervals,0.0,452.1139,0.0,580.207
+2022,Ridge Regression (Lag Features),total_titles,208.4429,208.4429,True,Approximate empirical residual intervals (recursive horizon scaling),146.3778,270.5079,113.5226,303.3631
+2023,Ridge Regression (Lag Features),total_titles,0.0,-316.79,True,Approximate empirical residual intervals (recursive horizon scaling),0.0,0.0,0.0,0.0
+2024,Ridge Regression (Lag Features),total_titles,0.0,-388.0866,True,Approximate empirical residual intervals (recursive horizon scaling),0.0,0.0,0.0,0.0
+2022,Simple Exponential Smoothing,movie_count,277.024,277.024,True,ETS state-space prediction intervals,206.193,347.855,168.6973,385.3507
+2023,Simple Exponential Smoothing,movie_count,277.024,277.024,True,ETS state-space prediction intervals,176.8589,377.1891,123.8346,430.2134
+2024,Simple Exponential Smoothing,movie_count,277.024,277.024,True,ETS state-space prediction intervals,154.3493,399.6987,89.4092,464.6388
+2022,Simple Exponential Smoothing,tv_show_count,315.0121,315.0121,True,ETS state-space prediction intervals,281.5446,348.4796,263.8279,366.1963
+2023,Simple Exponential Smoothing,tv_show_count,315.0121,315.0121,True,ETS state-space prediction intervals,267.6842,362.34,242.6304,387.3938
+2024,Simple Exponential Smoothing,tv_show_count,315.0121,315.0121,True,ETS state-space prediction intervals,257.0485,372.9757,226.3644,403.6598
+2022,Moving Average (3-Year),movie_count,475.6667,475.6667,True,Empirical residual normal intervals,360.4181,590.9152,299.4093,651.924
+2023,Moving Average (3-Year),movie_count,475.6667,475.6667,True,Empirical residual normal intervals,312.6806,638.6527,226.4012,724.9322
+2024,Moving Average (3-Year),movie_count,475.6667,475.6667,True,Empirical residual normal intervals,276.0503,675.283,170.38,780.9533
+2022,Holt Linear Trend,tv_show_count,272.5076,272.5076,True,ETS state-space prediction intervals,240.6032,304.4119,223.7141,321.301
+2023,Holt Linear Trend,tv_show_count,187.9054,187.9054,True,ETS state-space prediction intervals,131.3404,244.4703,101.3968,274.414
+2024,Holt Linear Trend,tv_show_count,103.3032,103.3032,True,ETS state-space prediction intervals,13.2573,193.3491,0.0,241.0165

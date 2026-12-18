@@ -1,0 +1,706 @@
+{
+  "dataset_sha256": "90b02beeb554921f81d3b9a774d0f7766f6a65240162565f6b4082165dc2a1d3",
+  "checksum_verified": true,
+  "modeling_window": [
+    1958,
+    2021
+  ],
+  "num_observations": 64,
+  "primary_holdout_split": {
+    "train": [
+      1958,
+      2017
+    ],
+    "test": [
+      2018,
+      2021
+    ]
+  },
+  "censoring_sensitivity_split": {
+    "train": [
+      1958,
+      2016
+    ],
+    "test": [
+      2017,
+      2019
+    ]
+  },
+  "rolling_origin_cv_design": {
+    "origins": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+    ],
+    "horizon": 2,
+    "strictly_training_era": true
+  },
+  "total_holdout_ranking": [
+    {
+      "target": "total_titles",
+      "model": "Simple Exponential Smoothing",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 157.75,
+      "rmse": 229.7927,
+      "smape": 18.1088,
+      "mase": 8.1003,
+      "mean_bias": -99.7371,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": null, \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": null, \"phi\": null, \"aicc\": 661.16}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Naive Persistence",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 157.75,
+      "rmse": 229.7983,
+      "smape": 18.1088,
+      "mase": 8.1003,
+      "mean_bias": -99.75,
+      "intervals_supported": true,
+      "params_json": "{\"last_value\": 1030.0, \"rw_sigma\": 54.8908}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Moving Average (3-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 219.9167,
+      "rmse": 230.6,
+      "smape": 25.2698,
+      "mase": 11.2925,
+      "mean_bias": 101.5833,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 3, \"last_window_mean\": 828.6667, \"residual_sigma\": 92.9433}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Moving Average (5-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 321.85,
+      "rmse": 368.9944,
+      "smape": 38.708,
+      "mase": 16.5267,
+      "mean_bias": 305.45,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 5, \"last_window_mean\": 624.8, \"residual_sigma\": 114.6966}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Non-Seasonal ARIMA",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 517.6911,
+      "rmse": 659.5365,
+      "smape": 43.5483,
+      "mase": 26.5829,
+      "mean_bias": -512.1657,
+      "intervals_supported": true,
+      "params_json": "{\"order\": [2, 2, 0], \"seasonal_order\": [0, 0, 0, 0], \"aicc\": 593.39, \"training_cv_mae_by_d\": {\"1\": 131.6978, \"2\": 126.1526}}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Holt Damped Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 533.9416,
+      "rmse": 661.7663,
+      "smape": 44.8866,
+      "mase": 27.4174,
+      "mean_bias": -533.9416,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": true, \"alpha\": 0.9999, \"beta\": 0.6047, \"phi\": 0.98, \"aicc\": 622.15}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Holt Linear Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 560.1387,
+      "rmse": 692.1423,
+      "smape": 46.3415,
+      "mase": 28.7626,
+      "mean_bias": -560.1387,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": 0.5744, \"phi\": null, \"aicc\": 619.51}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Ridge Regression (Lag Features)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 1220.9502,
+      "rmse": 1515.2469,
+      "smape": 71.7214,
+      "mase": 62.6946,
+      "mean_bias": -1220.9502,
+      "intervals_supported": true,
+      "params_json": "{\"best_alpha\": 0.1, \"features\": [\"lag_1\", \"lag_2\", \"lag_3\", \"causal_roll_mean_3\"], \"training_rows\": 57, \"cv_mae_by_alpha\": {\"0.1\": 27.8684, \"1.0\": 29.4364, \"10.0\": 35.3, \"100.0\": 61.6727}, \"residual_sigma\": 31.9167}"
+    }
+  ],
+  "movie_holdout_ranking": [
+    {
+      "target": "movie_count",
+      "model": "Moving Average (3-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 151.5,
+      "rmse": 189.0541,
+      "smape": 29.5431,
+      "mase": 10.1805,
+      "mean_bias": -57.8333,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 3, \"last_window_mean\": 606.3333, \"residual_sigma\": 67.7782}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Moving Average (5-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 179.2,
+      "rmse": 199.8709,
+      "smape": 35.5853,
+      "mase": 12.0419,
+      "mean_bias": 86.9,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 5, \"last_window_mean\": 461.6, \"residual_sigma\": 83.3359}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Simple Exponential Smoothing",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 217.4946,
+      "rmse": 281.5393,
+      "smape": 37.8746,
+      "mase": 14.6152,
+      "mean_bias": -216.4893,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": null, \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": null, \"phi\": null, \"aicc\": 625.58}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Naive Persistence",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 217.5,
+      "rmse": 281.5475,
+      "smape": 37.8752,
+      "mase": 14.6156,
+      "mean_bias": -216.5,
+      "intervals_supported": true,
+      "params_json": "{\"last_value\": 765.0, \"rw_sigma\": 40.8155}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Holt Damped Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 665.1954,
+      "rmse": 759.2505,
+      "smape": 75.3454,
+      "mase": 44.6999,
+      "mean_bias": -665.1954,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": true, \"alpha\": 0.7183, \"beta\": 0.7183, \"phi\": 0.98, \"aicc\": 588.06}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Holt Linear Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 693.769,
+      "rmse": 792.0519,
+      "smape": 76.9488,
+      "mase": 46.62,
+      "mean_bias": -693.769,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": false, \"alpha\": 0.703, \"beta\": 0.7029, \"phi\": null, \"aicc\": 585.16}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Non-Seasonal ARIMA",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 848.2826,
+      "rmse": 946.0267,
+      "smape": 85.9622,
+      "mase": 57.003,
+      "mean_bias": -848.2826,
+      "intervals_supported": true,
+      "params_json": "{\"order\": [0, 2, 2], \"seasonal_order\": [0, 0, 0, 0], \"aicc\": 556.27, \"training_cv_mae_by_d\": {\"1\": 105.2657, \"2\": 104.8262}}"
+    },
+    {
+      "target": "movie_count",
+      "model": "Ridge Regression (Lag Features)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 1075.7807,
+      "rmse": 1279.4109,
+      "smape": 91.5235,
+      "mase": 72.2905,
+      "mean_bias": -1075.7807,
+      "intervals_supported": true,
+      "params_json": "{\"best_alpha\": 0.1, \"features\": [\"lag_1\", \"lag_2\", \"lag_3\", \"causal_roll_mean_3\"], \"training_rows\": 57, \"cv_mae_by_alpha\": {\"0.1\": 20.7949, \"1.0\": 21.8535, \"10.0\": 26.1514, \"100.0\": 46.6604}, \"residual_sigma\": 24.6687}"
+    }
+  ],
+  "tv_show_holdout_ranking": [
+    {
+      "target": "tv_show_count",
+      "model": "Holt Linear Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 70.2683,
+      "rmse": 77.1177,
+      "smape": 18.8911,
+      "mase": 13.6826,
+      "mean_bias": 9.3475,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": 0.4926, \"phi\": null, \"aicc\": 472.62}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Holt Damped Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 81.6752,
+      "rmse": 94.5322,
+      "smape": 23.275,
+      "mase": 15.9037,
+      "mean_bias": 80.6814,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": true, \"alpha\": 0.9999, \"beta\": 0.9998, \"phi\": 0.8, \"aicc\": 471.58}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Naive Persistence",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 116.75,
+      "rmse": 124.6605,
+      "smape": 35.3279,
+      "mase": 22.7335,
+      "mean_bias": 116.75,
+      "intervals_supported": true,
+      "params_json": "{\"last_value\": 265.0, \"rw_sigma\": 14.9555}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Simple Exponential Smoothing",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 116.7522,
+      "rmse": 124.6626,
+      "smape": 35.3287,
+      "mase": 22.7339,
+      "mean_bias": 116.7522,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": null, \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": null, \"phi\": null, \"aicc\": 504.55}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Non-Seasonal ARIMA",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 133.6708,
+      "rmse": 140.7387,
+      "smape": 41.6668,
+      "mase": 26.0283,
+      "mean_bias": 133.6708,
+      "intervals_supported": true,
+      "params_json": "{\"order\": [0, 1, 2], \"seasonal_order\": [0, 0, 0, 0], \"aicc\": 443.67, \"training_cv_mae_by_d\": {\"1\": 37.9577, \"2\": 43.4527}}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Moving Average (3-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 159.4167,
+      "rmse": 165.2978,
+      "smape": 51.9785,
+      "mase": 31.0415,
+      "mean_bias": 159.4167,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 3, \"last_window_mean\": 222.3333, \"residual_sigma\": 25.5354}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Moving Average (5-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 218.55,
+      "rmse": 222.8762,
+      "smape": 79.4037,
+      "mase": 42.5559,
+      "mean_bias": 218.55,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 5, \"last_window_mean\": 163.2, \"residual_sigma\": 31.6562}"
+    },
+    {
+      "target": "tv_show_count",
+      "model": "Ridge Regression (Lag Features)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 277.1,
+      "rmse": 352.569,
+      "smape": 48.2953,
+      "mase": 53.9568,
+      "mean_bias": -255.2986,
+      "intervals_supported": true,
+      "params_json": "{\"best_alpha\": 0.1, \"features\": [\"lag_1\", \"lag_2\", \"lag_3\", \"causal_roll_mean_3\"], \"training_rows\": 57, \"cv_mae_by_alpha\": {\"0.1\": 9.894, \"1.0\": 9.9742, \"10.0\": 10.8345, \"100.0\": 16.3784}, \"residual_sigma\": 8.2211}"
+    }
+  ],
+  "total_rolling_cv_ranking": [
+    {
+      "target": "total_titles",
+      "model": "Ridge Regression (Lag Features)",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 113.5244,
+      "cv_mean_rmse": 127.5691,
+      "cv_mean_smape": 20.2581,
+      "cv_mean_mase": 13.3119
+    },
+    {
+      "target": "total_titles",
+      "model": "Non-Seasonal ARIMA",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 126.1527,
+      "cv_mean_rmse": 142.594,
+      "cv_mean_smape": 25.5011,
+      "cv_mean_mase": 15.5153
+    },
+    {
+      "target": "total_titles",
+      "model": "Holt Linear Trend",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 140.3841,
+      "cv_mean_rmse": 153.0768,
+      "cv_mean_smape": 25.9398,
+      "cv_mean_mase": 16.4349
+    },
+    {
+      "target": "total_titles",
+      "model": "Holt Damped Trend",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 142.1888,
+      "cv_mean_rmse": 154.8887,
+      "cv_mean_smape": 26.4412,
+      "cv_mean_mase": 16.6685
+    },
+    {
+      "target": "total_titles",
+      "model": "Naive Persistence",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 222.6,
+      "cv_mean_rmse": 238.9211,
+      "cv_mean_smape": 45.0247,
+      "cv_mean_mase": 25.6086
+    },
+    {
+      "target": "total_titles",
+      "model": "Simple Exponential Smoothing",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 222.6073,
+      "cv_mean_rmse": 238.928,
+      "cv_mean_smape": 45.0263,
+      "cv_mean_mase": 25.6094
+    },
+    {
+      "target": "total_titles",
+      "model": "Moving Average (3-Year)",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 284.3333,
+      "cv_mean_rmse": 297.8188,
+      "cv_mean_smape": 61.3816,
+      "cv_mean_mase": 32.345
+    },
+    {
+      "target": "total_titles",
+      "model": "Moving Average (5-Year)",
+      "origins_evaluated": 5,
+      "horizon": 2,
+      "cv_mean_mae": 322.68,
+      "cv_mean_rmse": 334.7921,
+      "cv_mean_smape": 74.499,
+      "cv_mean_mase": 36.9256
+    }
+  ],
+  "total_censoring_sensitivity_ranking": [
+    {
+      "target": "total_titles",
+      "model": "Naive Persistence",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 167.6667,
+      "rmse": 176.3585,
+      "smape": 16.8865,
+      "mase": 9.534,
+      "mean_bias": 167.6667,
+      "intervals_supported": true,
+      "params_json": "{\"last_value\": 901.0, \"rw_sigma\": 53.3256}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Simple Exponential Smoothing",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 167.7013,
+      "rmse": 176.3914,
+      "smape": 16.8903,
+      "mase": 9.536,
+      "mean_bias": 167.7013,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": null, \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": null, \"phi\": null, \"aicc\": 645.92}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Moving Average (3-Year)",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 466.0,
+      "rmse": 469.1974,
+      "smape": 55.6128,
+      "mase": 26.498,
+      "mean_bias": 466.0,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 3, \"last_window_mean\": 602.6667, \"residual_sigma\": 76.8087}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Holt Damped Trend",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 501.4516,
+      "rmse": 571.3304,
+      "smape": 36.3872,
+      "mase": 28.5139,
+      "mean_bias": -501.4516,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": true, \"alpha\": 0.9999, \"beta\": 0.9998, \"phi\": 0.98, \"aicc\": 583.06}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Holt Linear Trend",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 524.2892,
+      "rmse": 598.0579,
+      "smape": 37.6416,
+      "mase": 29.8125,
+      "mean_bias": -524.2892,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": 0.9998, \"phi\": null, \"aicc\": 579.05}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Moving Average (5-Year)",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 602.6667,
+      "rmse": 605.1424,
+      "smape": 78.3898,
+      "mase": 34.2693,
+      "mean_bias": 602.6667,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 5, \"last_window_mean\": 466.0, \"residual_sigma\": 90.3006}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Non-Seasonal ARIMA",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 1078.8575,
+      "rmse": 1260.5336,
+      "smape": 61.6049,
+      "mase": 61.3468,
+      "mean_bias": -1078.8575,
+      "intervals_supported": true,
+      "params_json": "{\"order\": [1, 2, 2], \"seasonal_order\": [0, 0, 0, 0], \"aicc\": 531.39, \"training_cv_mae_by_d\": {\"1\": 111.3879, \"2\": 107.7685}}"
+    },
+    {
+      "target": "total_titles",
+      "model": "Ridge Regression (Lag Features)",
+      "train_span": "1958\u20132016",
+      "test_span": "2017\u20132019",
+      "mae": 1800.9866,
+      "rmse": 2186.8352,
+      "smape": 80.4074,
+      "mase": 102.409,
+      "mean_bias": -1800.9866,
+      "intervals_supported": true,
+      "params_json": "{\"best_alpha\": 0.1, \"features\": [\"lag_1\", \"lag_2\", \"lag_3\", \"causal_roll_mean_3\"], \"training_rows\": 56, \"cv_mae_by_alpha\": {\"0.1\": 24.2212, \"1.0\": 24.956, \"10.0\": 28.8151, \"100.0\": 49.4179}, \"residual_sigma\": 19.6525}"
+    }
+  ],
+  "type_reconciliation_holdout": [
+    {
+      "model": "Naive Persistence",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 0.0,
+      "mean_signed_discrepancy": 0.0,
+      "reconciles_within_1_title": true,
+      "bottom_up_forecasts": [
+        1030.0,
+        1030.0,
+        1030.0,
+        1030.0
+      ],
+      "direct_total_forecasts": [
+        1030.0,
+        1030.0,
+        1030.0,
+        1030.0
+      ]
+    },
+    {
+      "model": "Moving Average (3-Year)",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 0.0,
+      "mean_signed_discrepancy": 0.0,
+      "reconciles_within_1_title": true,
+      "bottom_up_forecasts": [
+        828.67,
+        828.67,
+        828.67,
+        828.67
+      ],
+      "direct_total_forecasts": [
+        828.67,
+        828.67,
+        828.67,
+        828.67
+      ]
+    },
+    {
+      "model": "Moving Average (5-Year)",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 0.0,
+      "mean_signed_discrepancy": 0.0,
+      "reconciles_within_1_title": true,
+      "bottom_up_forecasts": [
+        624.8,
+        624.8,
+        624.8,
+        624.8
+      ],
+      "direct_total_forecasts": [
+        624.8,
+        624.8,
+        624.8,
+        624.8
+      ]
+    },
+    {
+      "model": "Simple Exponential Smoothing",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 0.0,
+      "mean_signed_discrepancy": 0.0,
+      "reconciles_within_1_title": true,
+      "bottom_up_forecasts": [
+        1029.99,
+        1029.99,
+        1029.99,
+        1029.99
+      ],
+      "direct_total_forecasts": [
+        1029.99,
+        1029.99,
+        1029.99,
+        1029.99
+      ]
+    },
+    {
+      "model": "Holt Linear Trend",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 185.6127,
+      "mean_signed_discrepancy": 124.2828,
+      "reconciles_within_1_title": false,
+      "bottom_up_forecasts": [
+        1277.12,
+        1502.15,
+        1727.19,
+        1952.23
+      ],
+      "direct_total_forecasts": [
+        1214.16,
+        1398.31,
+        1582.46,
+        1766.61
+      ]
+    },
+    {
+      "model": "Holt Damped Trend",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 62.825,
+      "mean_signed_discrepancy": 50.5724,
+      "reconciles_within_1_title": false,
+      "bottom_up_forecasts": [
+        1243.03,
+        1428.24,
+        1607.21,
+        1780.58
+      ],
+      "direct_total_forecasts": [
+        1207.19,
+        1380.83,
+        1550.99,
+        1717.75
+      ]
+    },
+    {
+      "model": "Non-Seasonal ARIMA",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 250.2652,
+      "mean_signed_discrepancy": 202.4462,
+      "reconciles_within_1_title": false,
+      "bottom_up_forecasts": [
+        1329.53,
+        1535.02,
+        1749.97,
+        1964.93
+      ],
+      "direct_total_forecasts": [
+        1134.95,
+        1356.35,
+        1563.7,
+        1714.66
+      ]
+    },
+    {
+      "model": "Ridge Regression (Lag Features)",
+      "years": "[2018, 2019, 2020, 2021]",
+      "max_abs_discrepancy": 172.6158,
+      "mean_signed_discrepancy": 110.1291,
+      "reconciles_within_1_title": false,
+      "bottom_up_forecasts": [
+        1318.75,
+        1890.75,
+        2545.2,
+        3290.62
+      ],
+      "direct_total_forecasts": [
+        1253.77,
+        1794.27,
+        2438.76,
+        3118.0
+      ]
+    }
+  ],
+  "charts_created": [
+    "outputs/actual_vs_predicted_holdout.png",
+    "outputs/forecast_error_comparison.png",
+    "outputs/forecast_residuals_diagnostics.png",
+    "outputs/movie_tv_forecast_comparison.png"
+  ]
+}

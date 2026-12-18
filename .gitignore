@@ -1,0 +1,56 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+
+# Testing & type-checking caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Raw dataset files (keep outputs/*.csv tracked)
+Dataset.csv
+**/Dataset.csv
+dataset/
+data/
+
+# Temporary generated files
+*.tmp
+*.bak
+*.log
+
+# Explicitly preserve trained models, reports, outputs, and app config
+!models/
+!models/*.joblib
+!outputs/
+!outputs/*.csv
+!outputs/*.json
+!outputs/*.png
+!.streamlit/config.toml
+

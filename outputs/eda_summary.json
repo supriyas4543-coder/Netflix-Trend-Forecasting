@@ -1,0 +1,882 @@
+{
+  "dataset_metadata": {
+    "path": "dataset/Dataset.csv",
+    "sha256": "90b02beeb554921f81d3b9a774d0f7766f6a65240162565f6b4082165dc2a1d3",
+    "expected_sha256": "90b02beeb554921f81d3b9a774d0f7766f6a65240162565f6b4082165dc2a1d3",
+    "checksum_verified": true,
+    "rows": 8790,
+    "columns": 10,
+    "column_names": [
+      "show_id",
+      "type",
+      "title",
+      "director",
+      "country",
+      "date_added",
+      "release_year",
+      "rating",
+      "duration",
+      "listed_in"
+    ],
+    "dtypes": {
+      "show_id": "str",
+      "type": "str",
+      "title": "str",
+      "director": "str",
+      "country": "str",
+      "date_added": "str",
+      "release_year": "int64",
+      "rating": "str",
+      "duration": "str",
+      "listed_in": "str"
+    }
+  },
+  "content_type_summary": {
+    "counts": {
+      "Movie": 6126,
+      "TV Show": 2664
+    },
+    "shares_pct": {
+      "Movie": 69.69,
+      "TV Show": 30.31
+    }
+  },
+  "release_year_summary": {
+    "min_year": 1925,
+    "max_year": 2021,
+    "median_year": 2017.0,
+    "mean_year": 2014.18,
+    "q25_year": 2013.0,
+    "q75_year": 2019.0,
+    "titles_2000_to_2021": 8265,
+    "titles_2000_to_2021_pct": 94.03,
+    "titles_2010_to_2021": 7458,
+    "titles_2010_to_2021_pct": 84.85,
+    "peak_total_year": 2018,
+    "peak_total_count": 1146,
+    "peak_movie_year": 2018,
+    "peak_movie_count": 767,
+    "peak_tv_year": 2020,
+    "peak_tv_count": 436,
+    "decade_counts": {
+      "1920s": 1,
+      "1940s": 15,
+      "1950s": 11,
+      "1960s": 25,
+      "1970s": 70,
+      "1980s": 129,
+      "1990s": 274,
+      "2000s": 807,
+      "2010s": 5913,
+      "2020s": 1545
+    },
+    "missing_year_analysis": {
+      "calendar_span_start": 1925,
+      "calendar_span_end": 2021,
+      "total_calendar_years": 97,
+      "observed_year_count": 74,
+      "missing_year_count": 23,
+      "missing_years": [
+        1926,
+        1927,
+        1928,
+        1929,
+        1930,
+        1931,
+        1932,
+        1933,
+        1934,
+        1935,
+        1936,
+        1937,
+        1938,
+        1939,
+        1940,
+        1941,
+        1948,
+        1949,
+        1950,
+        1951,
+        1952,
+        1953,
+        1957
+      ],
+      "longest_contiguous_start": 1958,
+      "longest_contiguous_end": 2021,
+      "longest_contiguous_length": 64
+    },
+    "recent_annual_counts_2010_2021": [
+      {
+        "year": 2010,
+        "total_titles": 192,
+        "movie_count": 153,
+        "tv_show_count": 39,
+        "movie_share": 0.796875,
+        "tv_show_share": 0.203125
+      },
+      {
+        "year": 2011,
+        "total_titles": 185,
+        "movie_count": 145,
+        "tv_show_count": 40,
+        "movie_share": 0.7837837837837838,
+        "tv_show_share": 0.21621621621621623
+      },
+      {
+        "year": 2012,
+        "total_titles": 236,
+        "movie_count": 173,
+        "tv_show_count": 63,
+        "movie_share": 0.7330508474576272,
+        "tv_show_share": 0.2669491525423729
+      },
+      {
+        "year": 2013,
+        "total_titles": 286,
+        "movie_count": 225,
+        "tv_show_count": 61,
+        "movie_share": 0.7867132867132867,
+        "tv_show_share": 0.21328671328671328
+      },
+      {
+        "year": 2014,
+        "total_titles": 352,
+        "movie_count": 264,
+        "tv_show_count": 88,
+        "movie_share": 0.75,
+        "tv_show_share": 0.25
+      },
+      {
+        "year": 2015,
+        "total_titles": 555,
+        "movie_count": 396,
+        "tv_show_count": 159,
+        "movie_share": 0.7135135135135136,
+        "tv_show_share": 0.2864864864864865
+      },
+      {
+        "year": 2016,
+        "total_titles": 901,
+        "movie_count": 658,
+        "tv_show_count": 243,
+        "movie_share": 0.730299667036626,
+        "tv_show_share": 0.26970033296337403
+      },
+      {
+        "year": 2017,
+        "total_titles": 1030,
+        "movie_count": 765,
+        "tv_show_count": 265,
+        "movie_share": 0.7427184466019418,
+        "tv_show_share": 0.25728155339805825
+      },
+      {
+        "year": 2018,
+        "total_titles": 1146,
+        "movie_count": 767,
+        "tv_show_count": 379,
+        "movie_share": 0.6692844677137871,
+        "tv_show_share": 0.3307155322862129
+      },
+      {
+        "year": 2019,
+        "total_titles": 1030,
+        "movie_count": 633,
+        "tv_show_count": 397,
+        "movie_share": 0.6145631067961165,
+        "tv_show_share": 0.38543689320388347
+      },
+      {
+        "year": 2020,
+        "total_titles": 953,
+        "movie_count": 517,
+        "tv_show_count": 436,
+        "movie_share": 0.5424973767051416,
+        "tv_show_share": 0.45750262329485836
+      },
+      {
+        "year": 2021,
+        "total_titles": 592,
+        "movie_count": 277,
+        "tv_show_count": 315,
+        "movie_share": 0.46790540540540543,
+        "tv_show_share": 0.5320945945945946
+      }
+    ]
+  },
+  "date_added_summary": {
+    "min_date": "2008-01-01",
+    "max_date": "2021-09-25",
+    "partial_2021_cutoff": "2021-09-25",
+    "peak_added_year": 2019,
+    "peak_added_count": 2016,
+    "annual_added_series": [
+      {
+        "year": 2008,
+        "total_added": 2,
+        "movie_added": 1,
+        "tv_show_added": 1,
+        "is_observed_year": true
+      },
+      {
+        "year": 2009,
+        "total_added": 2,
+        "movie_added": 2,
+        "tv_show_added": 0,
+        "is_observed_year": true
+      },
+      {
+        "year": 2010,
+        "total_added": 1,
+        "movie_added": 1,
+        "tv_show_added": 0,
+        "is_observed_year": true
+      },
+      {
+        "year": 2011,
+        "total_added": 13,
+        "movie_added": 13,
+        "tv_show_added": 0,
+        "is_observed_year": true
+      },
+      {
+        "year": 2012,
+        "total_added": 3,
+        "movie_added": 3,
+        "tv_show_added": 0,
+        "is_observed_year": true
+      },
+      {
+        "year": 2013,
+        "total_added": 11,
+        "movie_added": 6,
+        "tv_show_added": 5,
+        "is_observed_year": true
+      },
+      {
+        "year": 2014,
+        "total_added": 24,
+        "movie_added": 19,
+        "tv_show_added": 5,
+        "is_observed_year": true
+      },
+      {
+        "year": 2015,
+        "total_added": 82,
+        "movie_added": 56,
+        "tv_show_added": 26,
+        "is_observed_year": true
+      },
+      {
+        "year": 2016,
+        "total_added": 426,
+        "movie_added": 251,
+        "tv_show_added": 175,
+        "is_observed_year": true
+      },
+      {
+        "year": 2017,
+        "total_added": 1185,
+        "movie_added": 836,
+        "tv_show_added": 349,
+        "is_observed_year": true
+      },
+      {
+        "year": 2018,
+        "total_added": 1648,
+        "movie_added": 1237,
+        "tv_show_added": 411,
+        "is_observed_year": true
+      },
+      {
+        "year": 2019,
+        "total_added": 2016,
+        "movie_added": 1424,
+        "tv_show_added": 592,
+        "is_observed_year": true
+      },
+      {
+        "year": 2020,
+        "total_added": 1879,
+        "movie_added": 1284,
+        "tv_show_added": 595,
+        "is_observed_year": true
+      },
+      {
+        "year": 2021,
+        "total_added": 1498,
+        "movie_added": 993,
+        "tv_show_added": 505,
+        "is_observed_year": true
+      }
+    ],
+    "monthly_added_totals": {
+      "1": 737,
+      "2": 562,
+      "3": 741,
+      "4": 763,
+      "5": 632,
+      "6": 728,
+      "7": 827,
+      "8": 754,
+      "9": 769,
+      "10": 760,
+      "11": 705,
+      "12": 812
+    },
+    "addition_lag_years_stats": {
+      "mean": 4.69,
+      "std": 8.79,
+      "min": -3,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 5.0,
+      "max": 93,
+      "same_year_pct": 36.85
+    }
+  },
+  "genre_summary": {
+    "unique_genre_count": 42,
+    "top_15_genres": {
+      "International Movies": 2752,
+      "Dramas": 2426,
+      "Comedies": 1674,
+      "International TV Shows": 1349,
+      "Documentaries": 869,
+      "Action & Adventure": 859,
+      "TV Dramas": 762,
+      "Independent Movies": 756,
+      "Children & Family Movies": 641,
+      "Romantic Movies": 616,
+      "Thrillers": 577,
+      "TV Comedies": 573,
+      "Crime TV Shows": 469,
+      "Kids' TV": 448,
+      "Docuseries": 394
+    },
+    "top_genres_2021_counts": {
+      "International Movies": 141,
+      "Dramas": 92,
+      "Comedies": 70,
+      "International TV Shows": 149,
+      "Documentaries": 53,
+      "Action & Adventure": 37,
+      "TV Dramas": 83,
+      "Independent Movies": 16,
+      "Children & Family Movies": 40,
+      "Romantic Movies": 25
+    }
+  },
+  "rating_summary": {
+    "unique_rating_count": 14,
+    "rating_counts": {
+      "TV-MA": 3205,
+      "TV-14": 2157,
+      "TV-PG": 861,
+      "R": 799,
+      "PG-13": 490,
+      "TV-Y7": 333,
+      "TV-Y": 306,
+      "PG": 287,
+      "TV-G": 220,
+      "NR": 79,
+      "G": 41,
+      "TV-Y7-FV": 6,
+      "NC-17": 3,
+      "UR": 3
+    },
+    "top_ratings_2021_counts": {
+      "TV-MA": 270,
+      "TV-14": 151,
+      "TV-PG": 45,
+      "R": 21,
+      "PG-13": 14,
+      "TV-Y7": 33,
+      "TV-Y": 26,
+      "PG": 11
+    }
+  },
+  "country_summary": {
+    "unique_country_tokens_excluding_not_given": 85,
+    "raw_country_string_nunique": 86,
+    "top_15_countries_split": {
+      "United States": 3240,
+      "India": 1057,
+      "United Kingdom": 638,
+      "Pakistan": 421,
+      "Canada": 271,
+      "Japan": 259,
+      "South Korea": 214,
+      "France": 213,
+      "Spain": 182,
+      "Mexico": 138,
+      "Egypt": 123,
+      "Australia": 114,
+      "Turkey": 112,
+      "Nigeria": 105,
+      "Germany": 104
+    },
+    "top_countries_2021_counts": {
+      "United States": 168,
+      "India": 35,
+      "United Kingdom": 29,
+      "Pakistan": 93,
+      "Canada": 7,
+      "Japan": 12,
+      "South Korea": 22,
+      "France": 11,
+      "Spain": 16,
+      "Mexico": 14
+    }
+  },
+  "data_quality": {
+    "column_audit": {
+      "show_id": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      },
+      "type": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      },
+      "title": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 1,
+        "not_given_count": 0,
+        "nbsp_char_count": 5,
+        "placeholder_pct": 0.01
+      },
+      "director": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 2588,
+        "not_given_count": 2588,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 29.44
+      },
+      "country": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 287,
+        "not_given_count": 287,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 3.27
+      },
+      "date_added": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      },
+      "release_year": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      },
+      "rating": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      },
+      "duration": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      },
+      "listed_in": {
+        "null_count": 0,
+        "placeholder_or_blank_count": 0,
+        "not_given_count": 0,
+        "nbsp_char_count": 0,
+        "placeholder_pct": 0.0
+      }
+    },
+    "unparsed_date_added_count": 0,
+    "negative_lag_count": 14,
+    "negative_lag_records": [
+      {
+        "show_id": "s5395",
+        "type": "Movie",
+        "title": "Hans Teeuwen: Real Rancour",
+        "release_year": 2018,
+        "date_added": "7/1/2017",
+        "date_added_year": 2017,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s7064",
+        "type": "Movie",
+        "title": "Incoming",
+        "release_year": 2019,
+        "date_added": "10/26/2018",
+        "date_added_year": 2018,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s7113",
+        "type": "TV Show",
+        "title": "Jack Taylor",
+        "release_year": 2016,
+        "date_added": "3/31/2013",
+        "date_added_year": 2013,
+        "lag_years": -3
+      },
+      {
+        "show_id": "s1552",
+        "type": "TV Show",
+        "title": "Hilda",
+        "release_year": 2021,
+        "date_added": "12/14/2020",
+        "date_added_year": 2020,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s1697",
+        "type": "TV Show",
+        "title": "Polly Pocket",
+        "release_year": 2021,
+        "date_added": "11/15/2020",
+        "date_added_year": 2020,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s2921",
+        "type": "TV Show",
+        "title": "Love Is Blind",
+        "release_year": 2021,
+        "date_added": "2/13/2020",
+        "date_added_year": 2020,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s3169",
+        "type": "TV Show",
+        "title": "Fuller House",
+        "release_year": 2020,
+        "date_added": "12/6/2019",
+        "date_added_year": 2019,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s3288",
+        "type": "TV Show",
+        "title": "Maradona in Mexico",
+        "release_year": 2020,
+        "date_added": "11/13/2019",
+        "date_added_year": 2019,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s3370",
+        "type": "TV Show",
+        "title": "BoJack Horseman",
+        "release_year": 2020,
+        "date_added": "10/25/2019",
+        "date_added_year": 2019,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s3434",
+        "type": "TV Show",
+        "title": "The Hook Up Plan",
+        "release_year": 2020,
+        "date_added": "10/11/2019",
+        "date_added_year": 2019,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s4845",
+        "type": "TV Show",
+        "title": "Unbreakable Kimmy Schmidt",
+        "release_year": 2019,
+        "date_added": "5/30/2018",
+        "date_added_year": 2018,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s4846",
+        "type": "TV Show",
+        "title": "Arrested Development",
+        "release_year": 2019,
+        "date_added": "5/29/2018",
+        "date_added_year": 2018,
+        "lag_years": -1
+      },
+      {
+        "show_id": "s5659",
+        "type": "TV Show",
+        "title": "Sense8",
+        "release_year": 2018,
+        "date_added": "12/23/2016",
+        "date_added_year": 2016,
+        "lag_years": -2
+      },
+      {
+        "show_id": "s5678",
+        "type": "TV Show",
+        "title": "Tokyo Trial",
+        "release_year": 2017,
+        "date_added": "12/13/2016",
+        "date_added_year": 2016,
+        "lag_years": -1
+      }
+    ],
+    "literal_unknown_title_records": [
+      {
+        "show_id": "s1468",
+        "type": "Movie",
+        "title": "Unknown",
+        "release_year": 2011,
+        "country": "United Kingdom"
+      }
+    ]
+  },
+  "duplicates_and_repeated_titles": {
+    "exact_full_row_duplicates": 0,
+    "duplicate_show_id_count": 0,
+    "exact_title_duplicate_pairs": 3,
+    "exact_title_involved_rows": 6,
+    "normalized_title_duplicate_pairs": 9,
+    "normalized_title_involved_rows": 18,
+    "same_work_metadata_duplicate_pairs": 7,
+    "same_work_metadata_involved_rows": 14,
+    "repeated_title_groups": [
+      {
+        "normalized_title": "15-aug",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s3963",
+          "s5967"
+        ],
+        "titles_raw": [
+          "15-Aug",
+          "15-Aug"
+        ],
+        "types": [
+          "Movie",
+          "Movie"
+        ],
+        "release_years": [
+          2019,
+          2019
+        ],
+        "dates_added": [
+          "3/29/2019",
+          "3/29/2019"
+        ]
+      },
+      {
+        "normalized_title": "22-jul",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s4523",
+          "s5966"
+        ],
+        "titles_raw": [
+          "22-Jul",
+          "22-Jul"
+        ],
+        "types": [
+          "Movie",
+          "Movie"
+        ],
+        "release_years": [
+          2018,
+          2018
+        ],
+        "dates_added": [
+          "10/10/2018",
+          "10/10/2018"
+        ]
+      },
+      {
+        "normalized_title": "9-feb",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s3997",
+          "s5965"
+        ],
+        "titles_raw": [
+          "9-Feb",
+          "9-Feb"
+        ],
+        "types": [
+          "TV Show",
+          "TV Show"
+        ],
+        "release_years": [
+          2018,
+          2018
+        ],
+        "dates_added": [
+          "3/20/2019",
+          "3/20/2019"
+        ]
+      },
+      {
+        "normalized_title": "consequences",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s3372",
+          "s6530"
+        ],
+        "titles_raw": [
+          "Consequences",
+          "Consequences\u00a0"
+        ],
+        "types": [
+          "Movie",
+          "Movie"
+        ],
+        "release_years": [
+          2014,
+          2014
+        ],
+        "dates_added": [
+          "10/25/2019",
+          "10/25/2019"
+        ]
+      },
+      {
+        "normalized_title": "death note",
+        "record_count": 2,
+        "distinct_works_estimate": 2,
+        "show_ids": [
+          "s5319",
+          "s5752"
+        ],
+        "titles_raw": [
+          "Death Note",
+          "DEATH NOTE"
+        ],
+        "types": [
+          "Movie",
+          "TV Show"
+        ],
+        "release_years": [
+          2017,
+          2006
+        ],
+        "dates_added": [
+          "8/25/2017",
+          "10/15/2016"
+        ]
+      },
+      {
+        "normalized_title": "esperando la carroza",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s304",
+          "s6706"
+        ],
+        "titles_raw": [
+          "Esperando la carroza",
+          "Esperando La Carroza"
+        ],
+        "types": [
+          "Movie",
+          "Movie"
+        ],
+        "release_years": [
+          1985,
+          1985
+        ],
+        "dates_added": [
+          "8/5/2021",
+          "7/15/2018"
+        ]
+      },
+      {
+        "normalized_title": "fullmetal alchemist",
+        "record_count": 2,
+        "distinct_works_estimate": 2,
+        "show_ids": [
+          "s5034",
+          "s5096"
+        ],
+        "titles_raw": [
+          "FullMetal Alchemist",
+          "Fullmetal Alchemist"
+        ],
+        "types": [
+          "Movie",
+          "TV Show"
+        ],
+        "release_years": [
+          2017,
+          2003
+        ],
+        "dates_added": [
+          "2/19/2018",
+          "1/1/2018"
+        ]
+      },
+      {
+        "normalized_title": "love in a puff",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s160",
+          "s7346"
+        ],
+        "titles_raw": [
+          "Love in a Puff",
+          "Love In A Puff"
+        ],
+        "types": [
+          "Movie",
+          "Movie"
+        ],
+        "release_years": [
+          2010,
+          2010
+        ],
+        "dates_added": [
+          "9/1/2021",
+          "8/1/2018"
+        ]
+      },
+      {
+        "normalized_title": "sin senos s\u00ed hay para\u00edso",
+        "record_count": 2,
+        "distinct_works_estimate": 1,
+        "show_ids": [
+          "s1271",
+          "s8023"
+        ],
+        "titles_raw": [
+          "Sin senos s\u00ed hay para\u00edso",
+          "Sin Senos s\u00ed Hay Para\u00edso"
+        ],
+        "types": [
+          "TV Show",
+          "TV Show"
+        ],
+        "release_years": [
+          2018,
+          2018
+        ],
+        "dates_added": [
+          "2/25/2021",
+          "1/11/2019"
+        ]
+      }
+    ]
+  }
+}

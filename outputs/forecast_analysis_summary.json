@@ -1,0 +1,755 @@
+{
+  "dataset_sha256": "90b02beeb554921f81d3b9a774d0f7766f6a65240162565f6b4082165dc2a1d3",
+  "checksum_verified": true,
+  "snapshot_cutoff_note": "Dataset.csv is a catalog snapshot ending 2021-09-25. All 2022\u20132024 outputs are illustrative model-generated projections based on observed historical catalog counts, not verified future Netflix acquisitions or global release totals.",
+  "selection": {
+    "primary_total_model": "Simple Exponential Smoothing",
+    "primary_total_evidence": {
+      "holdout_2018_2021": {
+        "target": "total_titles",
+        "model": "Simple Exponential Smoothing",
+        "train_span": "1958\u20132017",
+        "test_span": "2018\u20132021",
+        "mae": 157.75,
+        "rmse": 229.7927,
+        "smape": 18.1088,
+        "mase": 8.1003,
+        "mean_bias": -99.7371,
+        "intervals_supported": true,
+        "params_json": "{\"trend\": null, \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": null, \"phi\": null, \"aicc\": 661.16}"
+      },
+      "censoring_sensitivity_2017_2019": {
+        "target": "total_titles",
+        "model": "Simple Exponential Smoothing",
+        "train_span": "1958\u20132016",
+        "test_span": "2017\u20132019",
+        "mae": 167.7013,
+        "rmse": 176.3914,
+        "smape": 16.8903,
+        "mase": 9.536,
+        "mean_bias": 167.7013,
+        "intervals_supported": true,
+        "params_json": "{\"trend\": null, \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": null, \"phi\": null, \"aicc\": 645.92}"
+      },
+      "training_rolling_cv_2011_2015": {
+        "target": "total_titles",
+        "model": "Simple Exponential Smoothing",
+        "origins_evaluated": 5,
+        "horizon": 2,
+        "cv_mean_mae": 222.6073,
+        "cv_mean_rmse": 238.928,
+        "cv_mean_smape": 45.0263,
+        "cv_mean_mase": 25.6094
+      },
+      "rationale": [
+        "Ranks #1 on the 2018\u20132021 primary holdout across MAE (157.75), RMSE (229.79), sMAPE (18.11%), and MASE (8.10).",
+        "Ties #1 alongside Naive Persistence on the uncensored pre-COVID 2017\u20132019 sensitivity split (MAE 167.70, RMSE 176.39, sMAPE 16.89%), confirming robustness even before 2020\u20132021 disruptions.",
+        "Provides formal ETS(A,N,N) state-space prediction intervals (80% and 95%) without extrapolating the 2018\u20132021 snapshot decline below zero.",
+        "Reconciles with Movie + TV Show SES forecasts with 0.00 title discrepancy.",
+        "While trend models (Ridge, ARIMA d=2, Holt) scored lower error during the uninterrupted 2011\u20132017 growth CV, all four trend-extrapolating models severely overshot the 2018 inflection and 2017\u20132019 plateau."
+      ]
+    },
+    "movie_type_best_holdout_model": "Moving Average (3-Year)",
+    "movie_type_evidence": {
+      "target": "movie_count",
+      "model": "Moving Average (3-Year)",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 151.5,
+      "rmse": 189.0541,
+      "smape": 29.5431,
+      "mase": 10.1805,
+      "mean_bias": -57.8333,
+      "intervals_supported": true,
+      "params_json": "{\"window\": 3, \"last_window_mean\": 606.3333, \"residual_sigma\": 67.7782}"
+    },
+    "tv_show_type_best_holdout_model": "Holt Linear Trend",
+    "tv_show_type_evidence": {
+      "target": "tv_show_count",
+      "model": "Holt Linear Trend",
+      "train_span": "1958\u20132017",
+      "test_span": "2018\u20132021",
+      "mae": 70.2683,
+      "rmse": 77.1177,
+      "smape": 18.8911,
+      "mase": 13.6826,
+      "mean_bias": 9.3475,
+      "intervals_supported": true,
+      "params_json": "{\"trend\": \"add\", \"damped_trend\": false, \"alpha\": 0.9999, \"beta\": 0.4926, \"phi\": null, \"aicc\": 472.62}"
+    },
+    "co_primary_reconciled_family": "Simple Exponential Smoothing"
+  },
+  "saved_model_artifacts": {
+    "total_selected_ses": "models/total_selected_ses.joblib",
+    "total_benchmark_arima": "models/total_benchmark_arima.joblib",
+    "total_benchmark_holt_damped": "models/total_benchmark_holt_damped.joblib",
+    "total_benchmark_ridge_lag": "models/total_benchmark_ridge_lag.joblib",
+    "movie_reconciled_ses": "models/movie_reconciled_ses.joblib",
+    "tv_show_reconciled_ses": "models/tv_show_reconciled_ses.joblib",
+    "movie_best_holdout": "models/movie_best_holdout.joblib",
+    "tv_show_best_holdout": "models/tv_show_best_holdout.joblib"
+  },
+  "residual_diagnostics": [
+    {
+      "model": "Naive Persistence",
+      "target": "total_titles",
+      "n_residuals": 63,
+      "mean_residual": 9.3492,
+      "std_residual": 75.165,
+      "ljung_box_lag5_p": 0.0,
+      "ljung_box_lag10_p": 0.0,
+      "shapiro_stat": 0.5507,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Moving Average (3-Year)",
+      "target": "total_titles",
+      "n_residuals": 61,
+      "mean_residual": 25.6557,
+      "std_residual": 116.803,
+      "ljung_box_lag5_p": 0.0,
+      "ljung_box_lag10_p": 0.0,
+      "shapiro_stat": 0.5309,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Moving Average (5-Year)",
+      "target": "total_titles",
+      "n_residuals": 59,
+      "mean_residual": 44.5695,
+      "std_residual": 143.2452,
+      "ljung_box_lag5_p": 0.0,
+      "ljung_box_lag10_p": 0.0,
+      "shapiro_stat": 0.535,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Simple Exponential Smoothing",
+      "target": "total_titles",
+      "n_residuals": 64,
+      "mean_residual": 9.2192,
+      "std_residual": 74.577,
+      "ljung_box_lag5_p": 0.0,
+      "ljung_box_lag10_p": 0.0,
+      "shapiro_stat": 0.5462,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Holt Linear Trend",
+      "target": "total_titles",
+      "n_residuals": 64,
+      "mean_residual": -5.8255,
+      "std_residual": 58.8751,
+      "ljung_box_lag5_p": 0.0101,
+      "ljung_box_lag10_p": 0.044,
+      "shapiro_stat": 0.5627,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Holt Damped Trend",
+      "target": "total_titles",
+      "n_residuals": 64,
+      "mean_residual": -3.428,
+      "std_residual": 58.3564,
+      "ljung_box_lag5_p": 0.0031,
+      "ljung_box_lag10_p": 0.014,
+      "shapiro_stat": 0.5607,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Non-Seasonal ARIMA",
+      "target": "total_titles",
+      "n_residuals": 64,
+      "mean_residual": 1.1275,
+      "std_residual": 50.0992,
+      "ljung_box_lag5_p": 0.1685,
+      "ljung_box_lag10_p": 0.266,
+      "shapiro_stat": 0.7226,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Ridge Regression (Lag Features)",
+      "target": "total_titles",
+      "n_residuals": 61,
+      "mean_residual": -0.0,
+      "std_residual": 48.4297,
+      "ljung_box_lag5_p": 0.3945,
+      "ljung_box_lag10_p": 0.7186,
+      "shapiro_stat": 0.6106,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Simple Exponential Smoothing",
+      "target": "movie_count",
+      "n_residuals": 64,
+      "mean_residual": 4.2946,
+      "std_residual": 55.5382,
+      "ljung_box_lag5_p": 0.0,
+      "ljung_box_lag10_p": 0.0,
+      "shapiro_stat": 0.5573,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Simple Exponential Smoothing",
+      "target": "tv_show_count",
+      "n_residuals": 64,
+      "mean_residual": 4.9246,
+      "std_residual": 25.8491,
+      "ljung_box_lag5_p": 0.012,
+      "ljung_box_lag10_p": 0.1036,
+      "shapiro_stat": 0.4884,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Moving Average (3-Year)",
+      "target": "movie_count",
+      "n_residuals": 61,
+      "mean_residual": 13.5574,
+      "std_residual": 89.929,
+      "ljung_box_lag5_p": 0.0,
+      "ljung_box_lag10_p": 0.0,
+      "shapiro_stat": 0.5762,
+      "shapiro_p": 0.0
+    },
+    {
+      "model": "Holt Linear Trend",
+      "target": "tv_show_count",
+      "n_residuals": 64,
+      "mean_residual": -1.8072,
+      "std_residual": 25.0257,
+      "ljung_box_lag5_p": 0.027,
+      "ljung_box_lag10_p": 0.1125,
+      "shapiro_stat": 0.4947,
+      "shapiro_p": 0.0
+    }
+  ],
+  "future_projections_2022_2024": {
+    "selected_total_ses": [
+      {
+        "year": 2022,
+        "model": "Simple Exponential Smoothing",
+        "target": "total_titles",
+        "point_forecast": 592.0361,
+        "raw_point_forecast": 592.0361,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 496.4782,
+        "upper_80": 687.594,
+        "lower_95": 445.893,
+        "upper_95": 738.1792
+      },
+      {
+        "year": 2023,
+        "model": "Simple Exponential Smoothing",
+        "target": "total_titles",
+        "point_forecast": 592.0361,
+        "raw_point_forecast": 592.0361,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 456.9036,
+        "upper_80": 727.1686,
+        "lower_95": 385.3688,
+        "upper_95": 798.7034
+      },
+      {
+        "year": 2024,
+        "model": "Simple Exponential Smoothing",
+        "target": "total_titles",
+        "point_forecast": 592.0361,
+        "raw_point_forecast": 592.0361,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 426.5361,
+        "upper_80": 757.5361,
+        "lower_95": 338.9256,
+        "upper_95": 845.1466
+      }
+    ],
+    "co_primary_movie_ses": [
+      {
+        "year": 2022,
+        "model": "Simple Exponential Smoothing",
+        "target": "movie_count",
+        "point_forecast": 277.024,
+        "raw_point_forecast": 277.024,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 206.193,
+        "upper_80": 347.855,
+        "lower_95": 168.6973,
+        "upper_95": 385.3507
+      },
+      {
+        "year": 2023,
+        "model": "Simple Exponential Smoothing",
+        "target": "movie_count",
+        "point_forecast": 277.024,
+        "raw_point_forecast": 277.024,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 176.8589,
+        "upper_80": 377.1891,
+        "lower_95": 123.8346,
+        "upper_95": 430.2134
+      },
+      {
+        "year": 2024,
+        "model": "Simple Exponential Smoothing",
+        "target": "movie_count",
+        "point_forecast": 277.024,
+        "raw_point_forecast": 277.024,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 154.3493,
+        "upper_80": 399.6987,
+        "lower_95": 89.4092,
+        "upper_95": 464.6388
+      }
+    ],
+    "co_primary_tv_show_ses": [
+      {
+        "year": 2022,
+        "model": "Simple Exponential Smoothing",
+        "target": "tv_show_count",
+        "point_forecast": 315.0121,
+        "raw_point_forecast": 315.0121,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 281.5446,
+        "upper_80": 348.4796,
+        "lower_95": 263.8279,
+        "upper_95": 366.1963
+      },
+      {
+        "year": 2023,
+        "model": "Simple Exponential Smoothing",
+        "target": "tv_show_count",
+        "point_forecast": 315.0121,
+        "raw_point_forecast": 315.0121,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 267.6842,
+        "upper_80": 362.34,
+        "lower_95": 242.6304,
+        "upper_95": 387.3938
+      },
+      {
+        "year": 2024,
+        "model": "Simple Exponential Smoothing",
+        "target": "tv_show_count",
+        "point_forecast": 315.0121,
+        "raw_point_forecast": 315.0121,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 257.0485,
+        "upper_80": 372.9757,
+        "lower_95": 226.3644,
+        "upper_95": 403.6598
+      }
+    ],
+    "movie_best_holdout": [
+      {
+        "year": 2022,
+        "model": "Moving Average (3-Year)",
+        "target": "movie_count",
+        "point_forecast": 475.6667,
+        "raw_point_forecast": 475.6667,
+        "intervals_supported": true,
+        "interval_method": "Empirical residual normal intervals",
+        "lower_80": 360.4181,
+        "upper_80": 590.9152,
+        "lower_95": 299.4093,
+        "upper_95": 651.924
+      },
+      {
+        "year": 2023,
+        "model": "Moving Average (3-Year)",
+        "target": "movie_count",
+        "point_forecast": 475.6667,
+        "raw_point_forecast": 475.6667,
+        "intervals_supported": true,
+        "interval_method": "Empirical residual normal intervals",
+        "lower_80": 312.6806,
+        "upper_80": 638.6527,
+        "lower_95": 226.4012,
+        "upper_95": 724.9322
+      },
+      {
+        "year": 2024,
+        "model": "Moving Average (3-Year)",
+        "target": "movie_count",
+        "point_forecast": 475.6667,
+        "raw_point_forecast": 475.6667,
+        "intervals_supported": true,
+        "interval_method": "Empirical residual normal intervals",
+        "lower_80": 276.0503,
+        "upper_80": 675.283,
+        "lower_95": 170.38,
+        "upper_95": 780.9533
+      }
+    ],
+    "tv_show_best_holdout": [
+      {
+        "year": 2022,
+        "model": "Holt Linear Trend",
+        "target": "tv_show_count",
+        "point_forecast": 272.5076,
+        "raw_point_forecast": 272.5076,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 240.6032,
+        "upper_80": 304.4119,
+        "lower_95": 223.7141,
+        "upper_95": 321.301
+      },
+      {
+        "year": 2023,
+        "model": "Holt Linear Trend",
+        "target": "tv_show_count",
+        "point_forecast": 187.9054,
+        "raw_point_forecast": 187.9054,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 131.3404,
+        "upper_80": 244.4703,
+        "lower_95": 101.3968,
+        "upper_95": 274.414
+      },
+      {
+        "year": 2024,
+        "model": "Holt Linear Trend",
+        "target": "tv_show_count",
+        "point_forecast": 103.3032,
+        "raw_point_forecast": 103.3032,
+        "intervals_supported": true,
+        "interval_method": "ETS state-space prediction intervals",
+        "lower_80": 13.2573,
+        "upper_80": 193.3491,
+        "lower_95": 0.0,
+        "upper_95": 241.0165
+      }
+    ],
+    "benchmark_total_models": {
+      "Naive Persistence": [
+        {
+          "year": 2022,
+          "model": "Naive Persistence",
+          "target": "total_titles",
+          "point_forecast": 592.0,
+          "raw_point_forecast": 592.0,
+          "intervals_supported": true,
+          "interval_method": "Random-walk analytical normal intervals",
+          "lower_80": 495.6723,
+          "upper_80": 688.3277,
+          "lower_95": 444.6796,
+          "upper_95": 739.3204
+        },
+        {
+          "year": 2023,
+          "model": "Naive Persistence",
+          "target": "total_titles",
+          "point_forecast": 592.0,
+          "raw_point_forecast": 592.0,
+          "intervals_supported": true,
+          "interval_method": "Random-walk analytical normal intervals",
+          "lower_80": 455.772,
+          "upper_80": 728.228,
+          "lower_95": 383.6575,
+          "upper_95": 800.3425
+        },
+        {
+          "year": 2024,
+          "model": "Naive Persistence",
+          "target": "total_titles",
+          "point_forecast": 592.0,
+          "raw_point_forecast": 592.0,
+          "intervals_supported": true,
+          "interval_method": "Random-walk analytical normal intervals",
+          "lower_80": 425.1555,
+          "upper_80": 758.8445,
+          "lower_95": 336.8335,
+          "upper_95": 847.1665
+        }
+      ],
+      "Moving Average (3-Year)": [
+        {
+          "year": 2022,
+          "model": "Moving Average (3-Year)",
+          "target": "total_titles",
+          "point_forecast": 858.3333,
+          "raw_point_forecast": 858.3333,
+          "intervals_supported": true,
+          "interval_method": "Empirical residual normal intervals",
+          "lower_80": 708.6444,
+          "upper_80": 1008.0222,
+          "lower_95": 629.4041,
+          "upper_95": 1087.2626
+        },
+        {
+          "year": 2023,
+          "model": "Moving Average (3-Year)",
+          "target": "total_titles",
+          "point_forecast": 858.3333,
+          "raw_point_forecast": 858.3333,
+          "intervals_supported": true,
+          "interval_method": "Empirical residual normal intervals",
+          "lower_80": 646.6413,
+          "upper_80": 1070.0254,
+          "lower_95": 534.5785,
+          "upper_95": 1182.0882
+        },
+        {
+          "year": 2024,
+          "model": "Moving Average (3-Year)",
+          "target": "total_titles",
+          "point_forecast": 858.3333,
+          "raw_point_forecast": 858.3333,
+          "intervals_supported": true,
+          "interval_method": "Empirical residual normal intervals",
+          "lower_80": 599.0645,
+          "upper_80": 1117.6021,
+          "lower_95": 461.8163,
+          "upper_95": 1254.8504
+        }
+      ],
+      "Moving Average (5-Year)": [
+        {
+          "year": 2022,
+          "model": "Moving Average (5-Year)",
+          "target": "total_titles",
+          "point_forecast": 950.2,
+          "raw_point_forecast": 950.2,
+          "intervals_supported": true,
+          "interval_method": "Empirical residual normal intervals",
+          "lower_80": 766.6242,
+          "upper_80": 1133.7758,
+          "lower_95": 669.4452,
+          "upper_95": 1230.9548
+        },
+        {
+          "year": 2023,
+          "model": "Moving Average (5-Year)",
+          "target": "total_titles",
+          "point_forecast": 950.2,
+          "raw_point_forecast": 950.2,
+          "intervals_supported": true,
+          "interval_method": "Empirical residual normal intervals",
+          "lower_80": 690.5846,
+          "upper_80": 1209.8154,
+          "lower_95": 553.1528,
+          "upper_95": 1347.2472
+        },
+        {
+          "year": 2024,
+          "model": "Moving Average (5-Year)",
+          "target": "total_titles",
+          "point_forecast": 950.2,
+          "raw_point_forecast": 950.2,
+          "intervals_supported": true,
+          "interval_method": "Empirical residual normal intervals",
+          "lower_80": 632.2373,
+          "upper_80": 1268.1627,
+          "lower_95": 463.9184,
+          "upper_95": 1436.4816
+        }
+      ],
+      "Holt Linear Trend": [
+        {
+          "year": 2022,
+          "model": "Holt Linear Trend",
+          "target": "total_titles",
+          "point_forecast": 285.2012,
+          "raw_point_forecast": 285.2012,
+          "intervals_supported": true,
+          "interval_method": "ETS state-space prediction intervals",
+          "lower_80": 209.9701,
+          "upper_80": 360.4323,
+          "lower_95": 170.1452,
+          "upper_95": 400.2572
+        },
+        {
+          "year": 2023,
+          "model": "Holt Linear Trend",
+          "target": "total_titles",
+          "point_forecast": 0.0,
+          "raw_point_forecast": -48.7247,
+          "intervals_supported": true,
+          "interval_method": "ETS state-space prediction intervals",
+          "lower_80": 0.0,
+          "upper_80": 105.6399,
+          "lower_95": 0.0,
+          "upper_95": 187.3556
+        },
+        {
+          "year": 2024,
+          "model": "Holt Linear Trend",
+          "target": "total_titles",
+          "point_forecast": 0.0,
+          "raw_point_forecast": -382.6506,
+          "intervals_supported": true,
+          "interval_method": "ETS state-space prediction intervals",
+          "lower_80": 0.0,
+          "upper_80": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 6.3826
+        }
+      ],
+      "Holt Damped Trend": [
+        {
+          "year": 2022,
+          "model": "Holt Damped Trend",
+          "target": "total_titles",
+          "point_forecast": 330.2804,
+          "raw_point_forecast": 330.2804,
+          "intervals_supported": true,
+          "interval_method": "ETS state-space prediction intervals",
+          "lower_80": 255.9503,
+          "upper_80": 404.6105,
+          "lower_95": 216.6023,
+          "upper_95": 443.9585
+        },
+        {
+          "year": 2023,
+          "model": "Holt Damped Trend",
+          "target": "total_titles",
+          "point_forecast": 84.0187,
+          "raw_point_forecast": 84.0187,
+          "intervals_supported": true,
+          "interval_method": "ETS state-space prediction intervals",
+          "lower_80": 0.0,
+          "upper_80": 229.6077,
+          "lower_95": 0.0,
+          "upper_95": 306.6778
+        },
+        {
+          "year": 2024,
+          "model": "Holt Damped Trend",
+          "target": "total_titles",
+          "point_forecast": 0.0,
+          "raw_point_forecast": -126.7952,
+          "intervals_supported": true,
+          "interval_method": "ETS state-space prediction intervals",
+          "lower_80": 0.0,
+          "upper_80": 100.547,
+          "lower_95": 0.0,
+          "upper_95": 220.8946
+        }
+      ],
+      "Non-Seasonal ARIMA": [
+        {
+          "year": 2022,
+          "model": "Non-Seasonal ARIMA",
+          "target": "total_titles",
+          "point_forecast": 342.5361,
+          "raw_point_forecast": 342.5361,
+          "intervals_supported": true,
+          "interval_method": "ARIMA analytical forecast intervals",
+          "lower_80": 278.4421,
+          "upper_80": 406.6301,
+          "lower_95": 244.5128,
+          "upper_95": 440.5594
+        },
+        {
+          "year": 2023,
+          "model": "Non-Seasonal ARIMA",
+          "target": "total_titles",
+          "point_forecast": 210.1402,
+          "raw_point_forecast": 210.1402,
+          "intervals_supported": true,
+          "interval_method": "ARIMA analytical forecast intervals",
+          "lower_80": 64.3393,
+          "upper_80": 355.9411,
+          "lower_95": 0.0,
+          "upper_95": 433.1234
+        },
+        {
+          "year": 2024,
+          "model": "Non-Seasonal ARIMA",
+          "target": "total_titles",
+          "point_forecast": 210.1402,
+          "raw_point_forecast": 210.1402,
+          "intervals_supported": true,
+          "interval_method": "ARIMA analytical forecast intervals",
+          "lower_80": 0.0,
+          "upper_80": 452.1139,
+          "lower_95": 0.0,
+          "upper_95": 580.207
+        }
+      ],
+      "Ridge Regression (Lag Features)": [
+        {
+          "year": 2022,
+          "model": "Ridge Regression (Lag Features)",
+          "target": "total_titles",
+          "point_forecast": 208.4429,
+          "raw_point_forecast": 208.4429,
+          "intervals_supported": true,
+          "interval_method": "Approximate empirical residual intervals (recursive horizon scaling)",
+          "lower_80": 146.3778,
+          "upper_80": 270.5079,
+          "lower_95": 113.5226,
+          "upper_95": 303.3631
+        },
+        {
+          "year": 2023,
+          "model": "Ridge Regression (Lag Features)",
+          "target": "total_titles",
+          "point_forecast": 0.0,
+          "raw_point_forecast": -316.79,
+          "intervals_supported": true,
+          "interval_method": "Approximate empirical residual intervals (recursive horizon scaling)",
+          "lower_80": 0.0,
+          "upper_80": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        {
+          "year": 2024,
+          "model": "Ridge Regression (Lag Features)",
+          "target": "total_titles",
+          "point_forecast": 0.0,
+          "raw_point_forecast": -388.0866,
+          "intervals_supported": true,
+          "interval_method": "Approximate empirical residual intervals (recursive horizon scaling)",
+          "lower_80": 0.0,
+          "upper_80": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        }
+      ]
+    }
+  },
+  "reconciliation_2022_2024": {
+    "years": [
+      2022,
+      2023,
+      2024
+    ],
+    "direct_ses_total": [
+      592.04,
+      592.04,
+      592.04
+    ],
+    "ses_movie_plus_tv": [
+      592.04,
+      592.04,
+      592.04
+    ],
+    "ses_max_abs_discrepancy": 0.0,
+    "best_per_type_models": {
+      "movie": "Moving Average (3-Year)",
+      "tv_show": "Holt Linear Trend"
+    },
+    "best_per_type_movie_plus_tv": [
+      748.17,
+      663.57,
+      578.97
+    ],
+    "best_per_type_vs_direct_ses_discrepancy": [
+      156.14,
+      71.54,
+      -13.07
+    ]
+  },
+  "projection_chart": "outputs/future_projections_2022_2024.png"
+}
